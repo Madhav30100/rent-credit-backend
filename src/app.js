@@ -14,8 +14,6 @@ app.use(cors({
     credentials: true
 }));
 
-app.options('*',cors());
-
 app.use(express.json()); 
 
 const authRoutes = require('./modules/auth/auth.routes');
