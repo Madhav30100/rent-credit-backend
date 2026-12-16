@@ -4,22 +4,23 @@ require('dotenv').config();
 
 const app = express();
 
-app.use(cors({
-    origin:[
-        'https://rent-credit-frontend.vercel.app/',
-        'http://localhost:5173'
-    ],
-    methods:['GET','PUSH','PUT','PATCH','DELETE','OPTIONS'],
-    allowedHeaders:['Content-Type','Authorization'],
-    credentials: true
-}));
+// Allow all origins for demo (safe enough for MVP testing)
+app.use(cors());
 
-app.use(express.json()); 
+// Request logger so you can see requests in Render Logs
+app.use((req, res, next) => {
+  console.log(`[REQ] ${req.method} ${req.originalUrl} | Origin: ${req.headers.origin}`);
+  next();
+});
 
+// Parse JSON AFTER CORS
+app.use(express.json());
+
+// Routes
 const authRoutes = require('./modules/auth/auth.routes');
 const propertyRoutes = require('./modules/properties/property.routes');
 const agreementRoutes = require('./modules/agreements/agreement.routes');
-const transactionRoutes = require('./modules/transactions/transaction.routes')
+const transactionRoutes = require('./modules/transactions/transaction.routes');
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/properties', propertyRoutes);
