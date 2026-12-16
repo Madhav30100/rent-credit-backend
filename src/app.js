@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-
+require('dotenv').config();
 
 const app = express();
 
@@ -21,7 +21,6 @@ const propertyRoutes = require('./modules/properties/property.routes');
 const agreementRoutes = require('./modules/agreements/agreement.routes');
 const transactionRoutes = require('./modules/transactions/transaction.routes')
 
-// THIS IS THE EXACT ROUTE POSTMAN NEEDS
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/properties', propertyRoutes);
 app.use('/api/v1/agreements', agreementRoutes);
