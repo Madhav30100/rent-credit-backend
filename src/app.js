@@ -7,7 +7,13 @@ const transactionRoutes = require('./modules/transactions/transaction.routes')
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin:[
+        'https://your-vercel-app.vercel.app',
+        'http://localhost:5173'
+    ],
+    credentials: true
+}));
 app.use(express.json()); 
 
 // THIS IS THE EXACT ROUTE POSTMAN NEEDS
