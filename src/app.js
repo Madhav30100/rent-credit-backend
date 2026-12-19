@@ -21,10 +21,12 @@ const authRoutes = require('./modules/auth/auth.routes');
 const propertyRoutes = require('./modules/properties/property.routes');
 const agreementRoutes = require('./modules/agreements/agreement.routes');
 const transactionRoutes = require('./modules/transactions/transaction.routes');
+const cmsRoutes = require('./modules/cms/cms.routes');
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/properties', propertyRoutes);
 app.use('/api/v1/agreements', agreementRoutes);
 app.use('/api/v1/transactions', transactionRoutes);
+app.use('/api/v1/cms', cmsRoutes)
 
 module.exports = app;

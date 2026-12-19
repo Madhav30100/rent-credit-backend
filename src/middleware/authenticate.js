@@ -14,7 +14,8 @@ const authenticate = (req, res, next) => {
         req.user = decoded; // Attach user ID and role to the request
         next(); // Let them pass to the controller
     } catch (error) {
-        res.status(401).json({ error:"Invalid or expired token."});
+        console.log("JWT VERIFY ERROR:", error.message);
+        return res.status(401).json({ error:"Invalid or expired token."});
     }
 };
 

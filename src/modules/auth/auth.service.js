@@ -3,8 +3,10 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken')
 
 const registerUser = async (userData) => {
-  const { fullName, mobileNumber, email, password, role } = userData;
+  const { fullName, mobileNumber, email, password, role: requestedRole } = userData;
 
+  const role = ['tenant', 'landlord'].includes(requestedRole) ? requestedRole: 'tenant';
+  
   const existingUser = await User.findOne({ mobileNumber });
   if (existingUser) {
     throw new Error("User with this mobile number already exists");
