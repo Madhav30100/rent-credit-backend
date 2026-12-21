@@ -5,7 +5,15 @@ require('dotenv').config();
 const app = express();
 
 // Allow all origins for demo (safe enough for MVP testing)
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://rent-credit-frontend.vercel.app',
+    'http://localhost:5173'
+  ],
+  methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type','Auhtorization'],
+  credentials: true
+}));
 
 // Request logger so you can see requests in Render Logs
 app.use((req, res, next) => {
